@@ -1,16 +1,17 @@
 import 'package:day9_database_auth_man/extension/nav.dart';
 import 'package:day9_database_auth_man/screens/login_screen.dart';
 import 'package:day9_database_auth_man/service/database.dart';
+import 'package:day9_database_auth_man/widgets/text_field_widget.dart';
 import 'package:flutter/material.dart';
 
-class SignUp extends StatefulWidget {
-  const SignUp({super.key});
+class SignupScreen extends StatefulWidget {
+  const SignupScreen({super.key});
 
   @override
-  State<SignUp> createState() => _SignUpState();
+  State<SignupScreen> createState() => _SignupScreenState();
 }
 
-class _SignUpState extends State<SignUp> {
+class _SignupScreenState extends State<SignupScreen> {
   var emailController = TextEditingController();
   var passwordController = TextEditingController();
 
@@ -80,30 +81,3 @@ class _SignUpState extends State<SignUp> {
   }
 }
 
-class TextFieldWidget extends StatelessWidget {
-  final String hint;
-  final Widget icon;
-  final bool isObscure;
-  final TextEditingController controller;
-
-  const TextFieldWidget({
-    super.key,
-    required this.hint,
-    required this.icon,
-    this.isObscure = false,
-    required this.controller,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return TextField(
-      controller: controller,
-      obscureText: isObscure,
-      decoration: InputDecoration(
-        prefixIcon: icon,
-        hintText: hint,
-        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-      ),
-    );
-  }
-}
